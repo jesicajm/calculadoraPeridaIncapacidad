@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cuánto Pierdes Si Te Enfermas?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color palette - Professional blue theme matching ABBA brand */
+            --primary-blue: #2E5C8A;
+            --accent-blue: #4A90C8;
+            --light-blue: #6BA8D8;
+            --dark-navy: #1B3A52;
+            --dark-bg: #0D1B2A;
+            --darker-bg: #050A12;
+            --text-light: #FFFFFF;
+            --text-muted: #B8C5D6;
+            --success-green: #10B981;
+            --warning-yellow: #F59E0B;
+            --critical-red: #DC2626;
+            --card-bg: #162838;
+            
+            /* Typography */
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            /* Effects */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 20px rgba(74, 144, 200, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(74, 144, 200, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(46, 92, 138, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* ABBA Logo */
+        .logo-container {
+            text-align: center;
+            padding: var(--spacing-lg) 0 var(--spacing-md) 0;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .logo-container img {
+            max-width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 12px rgba(74, 144, 200, 0.3));
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Screen transitions */
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Welcome Screen */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+        
+        .welcome-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.1;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .emoji-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-light);
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: var(--spacing-lg);
+            font-weight: 400;
+            line-height: 1.8;
+        }
+        
+        .welcome-features {
+            list-style: none;
+            margin: var(--spacing-lg) 0;
+            padding: 0;
+        }
+        
+        .welcome-features li {
+            font-size: 1.1rem;
+            margin: var(--spacing-sm) 0;
+            padding-left: var(--spacing-md);
+            position: relative;
+            color: var(--text-muted);
+        }
+        
+ 
+        .time-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            background: var(--card-bg);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: 50px;
+            margin-top: var(--spacing-md);
+            font-weight: 600;
+            color: var(--accent-blue);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-navy) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Form Screen */
+        .form-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-lg) var(--spacing-md);
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .form-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .form-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--accent-blue);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .question {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .question:last-child {
+            margin-bottom: 0;
+        }
+        
+        .question-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+        
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-right: var(--spacing-xs);
+            font-size: 0.9rem;
+        }
+        
+        .help-text {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: var(--spacing-xs);
+            line-height: 1.5;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: var(--spacing-md);
+            padding-left: 2.5rem;
+            font-size: 1.1rem;
+            font-family: var(--font-body);
+            background: var(--darker-bg);
+            border: 2px solid rgba(74, 144, 200, 0.3);
+            border-radius: 8px;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(74, 144, 200, 0.1);
+        }
+        
+        .currency-symbol {
+            position: absolute;
+            left: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-blue);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        /* Radio options */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .radio-option {
+            position: relative;
+            display: block;
+        }
+        
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .radio-option label {
+            display: block;
+            padding: var(--spacing-md);
+            background: var(--darker-bg);
+            border: 2px solid rgba(74, 144, 200, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .radio-option input[type="radio"]:checked + label {
+            background: rgba(74, 144, 200, 0.15);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(74, 144, 200, 0.1);
+        }
+        
+        .radio-option label:hover {
+            border-color: var(--accent-blue);
+        }
+        
+        /* Slider */
+        .slider-container {
+            padding: var(--spacing-md) 0;
+        }
+        
+        .slider-value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: var(--darker-bg);
+            border-radius: 5px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--darker-bg);
+            border-radius: 50px;
+            overflow: hidden;
+            margin: var(--spacing-lg) 0;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            border-radius: 50px;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px rgba(74, 144, 200, 0.5);
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: var(--spacing-xs);
+        }
+        
+        /* Results Screen */
+        .results-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .results-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .results-intro {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        
+        .impact-card {
+            background: var(--card-bg);
+            padding: var(--spacing-xl);
+            border-radius: 16px;
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--accent-blue);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(74, 144, 200, 0.05), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .impact-label {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-light);
+            opacity: 1;
+        }
+        
+        .impact-amount {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin: var(--spacing-md) 0;
+            color: var(--text-light);
+            text-shadow: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .impact-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            opacity: 1;
+        }
+        
+        .gap-card {
+            background: var(--card-bg);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            margin-bottom: var(--spacing-lg);
+            border-left: 4px solid var(--warning-yellow);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .gap-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--warning-yellow);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .gap-amount {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--critical-red);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .consequences-list {
+            list-style: none;
+            margin-top: var(--spacing-md);
+        }
+        
+        .consequences-list li {
+            padding: var(--spacing-sm);
+            margin: var(--spacing-xs) 0;
+            border-left: 3px solid var(--critical-red);
+            padding-left: var(--spacing-md);
+            color: var(--text-muted);
+        }
+        
+        .protection-card {
+            background: var(--card-bg);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            margin-bottom: var(--spacing-md);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .protection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .protection-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .protection-status {
+            font-size: 2rem;
+        }
+        
+        .status-critical {
+            color: var(--critical-red);
+        }
+        
+        .status-warning {
+            color: var(--warning-yellow);
+        }
+        
+        .status-good {
+            color: var(--success-green);
+        }
+        
+        .protection-details {
+            margin-bottom: var(--spacing-md);
+            color: var(--text-muted);
+        }
+        
+        .bar-container {
+            width: 100%;
+            height: 24px;
+            background: var(--darker-bg);
+            border-radius: 50px;
+            overflow: hidden;
+            margin: var(--spacing-sm) 0;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .bar-fill {
+            height: 100%;
+            border-radius: 50px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: var(--spacing-sm);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .bar-critical {
+            background: linear-gradient(90deg, #B91C1C 0%, var(--critical-red) 100%);
+        }
+        
+        .bar-warning {
+            background: linear-gradient(90deg, #FF8C00 0%, var(--warning-yellow) 100%);
+        }
+        
+        .bar-good {
+            background: linear-gradient(90deg, #059669 0%, var(--success-green) 100%);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: var(--spacing-sm);
+        }
+        
+        .badge-critical {
+            background: rgba(220, 38, 38, 0.2);
+            color: var(--critical-red);
+        }
+        
+        .global-assessment {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.15) 0%, rgba(185, 28, 28, 0.1) 100%);
+            padding: var(--spacing-xl);
+            border-radius: 16px;
+            margin: var(--spacing-xl) 0;
+            border: 2px solid var(--critical-red);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .assessment-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            color: var(--critical-red);
+            text-transform: uppercase;
+        }
+        
+        .assessment-subtitle {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .risk-list {
+            list-style: none;
+            margin: var(--spacing-md) 0;
+        }
+        
+        .risk-list li {
+            padding: var(--spacing-sm);
+            margin: var(--spacing-xs) 0;
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+        
+        .cta-section {
+            background: var(--card-bg);
+            padding: var(--spacing-xl);
+            border-radius: 12px;
+            text-align: center;
+            margin-top: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .cta-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            color: var(--warning-yellow);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--spacing-md);
+            }
+            
+            .welcome-title {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                width: 100%;
+                font-size: 1rem;
+            }
+            
+            .impact-amount {
+                font-size: 2rem;
+            }
+            
+            .form-section {
+                padding: var(--spacing-md);
+            }
+        }
+        
+        /* Utility classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-lg {
+            margin-top: var(--spacing-lg);
+        }
+        
+        .mb-lg {
+            margin-bottom: var(--spacing-lg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- SCREEN 1: Welcome -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="welcome-header">
+                <span class="emoji-icon">⚠</span>
+                <h1 class="welcome-title">¿Cuánto Pierdes Si Te Incapacitan?</h1>
+                <p class="welcome-subtitle">
+                    Descubre en 3 minutos cuánto dinero perderías si mañana:
+                </p>
+                <ul class="welcome-features">
+                    <li>Te incapacitan por 30 días</li>
+                </ul>
+                <p style="color: var(--text-muted); margin-top: var(--spacing-md);">
+                    Basado en TU situación personal
+                </p>
+                <div class="time-badge">
+                    ⏱ Tiempo: 3 minutos
+                </div>
+            </div>
+            <div class="text-center">
+                <button class="btn btn-primary" onclick="startCalculation()">
+                    <span>Calcular Mi Riesgo</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: Form -->
+        <div id="formScreen" class="screen">
+            <div class="form-header">
+                <h2 class="form-title">Responde 10 Preguntas Sobre Tu Situación</h2>
+            </div>
+
+            <form id="riskForm">
+                <!-- Section 1: Income -->
+                <div class="form-section">
+                    <h3 class="section-title">● Sección 1: Tus Ingresos</h3>
+                    
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">1</span>
+                            ¿Cuánto GANAS al mes? (antes de impuestos)
+                        </label>
+                        <div class="input-group">
+                            <span class="currency-symbol">$</span>
+                            <input type="text" id="monthlyIncome" required placeholder="35,000,000">
+                        </div>
+                        <span class="help-text">▸ Incluye: Salario + comisiones + bonos + ingresos de negocios</span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">2</span>
+                            Si dejas de trabajar 1 mes, ¿cuánto de ese ingreso PIERDES?
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="loss100" name="incomeLoss" value="100" required>
+                                <label for="loss100">100% - Soy independiente/empresario (sin ingreso = $0)</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="loss85" name="incomeLoss" value="85">
+                                <label for="loss85">80-90% - Tengo ingresos variables/comisiones</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="loss60" name="incomeLoss" value="60">
+                                <label for="loss60">50-70% - Parte fijo, parte variable</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="loss35" name="incomeLoss" value="35">
+                                <label for="loss35">30-40% - Empleado con licencia parcial</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="loss10" name="incomeLoss" value="10">
+                                <label for="loss10">0-20% - Empleado con licencia 100% paga</label>
+                            </div>
+                        </div>
+                        <span class="help-text">▸ Sé honesto: La mayoría pierde más del 70%</span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">3</span>
+                            ¿Cuánto de tus ingresos viene de tu ESFUERZO PERSONAL?
+                        </label>
+                        <span class="help-text" style="display: block; margin-bottom: var(--spacing-md);">
+                            (Si no trabajas tú, no hay ingreso)
+                        </span>
+                        <div class="slider-container">
+                            <span class="slider-value" id="personalEffortValue">85%</span>
+                            <input type="range" id="personalEffort" min="0" max="100" value="85" step="5">
+                        </div>
+                        <span class="help-text">
+                            ▸ Ejemplo: Si eres médico y no consultas = no cobras = 100%<br>
+                            ▸ Ejemplo: Si tienes arriendos = % menor
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Section 2: Expenses -->
+                <div class="form-section">
+                    <h3 class="section-title">● Sección 2: Tus Gastos Obligatorios</h3>
+                    
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">4</span>
+                            ¿Cuánto NECESITAS al mes para vivir? (gastos esenciales)
+                        </label>
+                        <div class="input-group">
+                            <span class="currency-symbol">$</span>
+                            <input type="text" id="monthlyExpenses" required placeholder="18,000,000">
+                        </div>
+                        <span class="help-text">
+                            ▸ Incluye SOLO: Arriendo/hipoteca, comida, servicios, colegios, seguros, transporte básico, empleados domésticos<br>
+                            ▸ NO incluyas: Viajes, lujos, ahorros, gustos
+                        </span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">5</span>
+                            De esos gastos, ¿cuánto es OBLIGATORIO aunque estés enfermo?
+                        </label>
+                        <span class="help-text" style="display: block; margin-bottom: var(--spacing-md);">
+                            (No lo puedes parar ni un mes)
+                        </span>
+                        <div class="slider-container">
+                            <span class="slider-value" id="obligatoryExpensesValue">90%</span>
+                            <input type="range" id="obligatoryExpenses" min="0" max="100" value="90" step="5">
+                        </div>
+                        <span class="help-text">
+                            ▸ Hipoteca, colegios, empleados fijos = obligatorio<br>
+                            ▸ Salidas, gimnasio = opcional
+                        </span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">6</span>
+                            ¿Tienes DEUDAS con cuota mensual?
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="noDebt" name="hasDebt" value="no" required>
+                                <label for="noDebt">No tengo deudas</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="hasDebt" name="hasDebt" value="yes">
+                                <label for="hasDebt">Sí tengo deudas</label>
+                            </div>
+                        </div>
+                        <div id="debtAmountContainer" style="display: none; margin-top: var(--spacing-md);">
+                            <div class="input-group">
+                                <span class="currency-symbol">$</span>
+                                <input type="text" id="monthlyDebt" placeholder="5,000,000">
+                            </div>
+                        </div>
+                        <span class="help-text">▸ Suma: Hipoteca + créditos + tarjetas + leasing</span>
+                    </div>
+                </div>
+
+                <!-- Section 3: Family -->
+                <div class="form-section">
+                    <h3 class="section-title">● Sección 3: Tu Familia</h3>
+                    
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">7</span>
+                            ¿Cuántas personas dependen económicamente de ti?
+                        </label>
+                        <input type="number" id="dependents" min="0" required placeholder="3">
+                        <span class="help-text">▸ Cuenta: Pareja + hijos + padres + otros</span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">8</span>
+                            Si tú no generas ingresos, ¿quién más puede cubrir gastos?
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="backup0" name="incomeBackup" value="0" required>
+                                <label for="backup0">Nadie - Soy el único ingreso del hogar</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="backup40" name="incomeBackup" value="40">
+                                <label for="backup40">Pareja cubre 30-50% de gastos</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="backup60" name="incomeBackup" value="60">
+                                <label for="backup60">Pareja cubre +50% de gastos</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="backup30" name="incomeBackup" value="30">
+                                <label for="backup30">Tengo otros ingresos pasivos (arriendos, inversiones)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Protection -->
+                <div class="form-section">
+                    <h3 class="section-title">● Sección 4: Tu Protección Actual</h3>
+                    
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">9</span>
+                            ¿Cuánto tienes en EFECTIVO DISPONIBLE para emergencias?
+                        </label>
+                        <span class="help-text" style="display: block; margin-bottom: var(--spacing-md);">
+                            (Que puedas sacar en menos de 7 días)
+                        </span>
+                        <div class="input-group">
+                            <span class="currency-symbol">$</span>
+                            <input type="text" id="emergencyFund" required placeholder="5,000,000">
+                        </div>
+                        <span class="help-text">
+                            ▸ NO cuentes: Inversiones a plazo, finca raíz, fondos de pensión<br>
+                            ▸ SÍ cuenta: Ahorros, CDTs rescatables, cuentas corrientes
+                        </span>
+                    </div>
+
+                    <div class="question">
+                        <label class="question-label">
+                            <span class="question-number">10</span>
+                            ¿Tienes seguro que PAGUE si te incapacitas o enfermas?
+                        </label>
+                        <span class="help-text" style="display: block; margin-bottom: var(--spacing-md);">
+                            (No seguro de vida, sino de renta por INCAPACIDAD)
+                        </span>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="noInsurance" name="hasInsurance" value="no" required>
+                                <label for="noInsurance">No tengo ningún seguro de incapacidad</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="hasInsurance" name="hasInsurance" value="yes">
+                                <label for="hasInsurance">Sí tengo seguro de incapacidad</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="unsureInsurance" name="hasInsurance" value="unsure">
+                                <label for="unsureInsurance">No estoy seguro qué tengo</label>
+                            </div>
+                        </div>
+                        <div id="insuranceAmountContainer" style="display: none; margin-top: var(--spacing-md);">
+                            <label style="display: block; margin-bottom: var(--spacing-sm);">Póliza que paga por día:</label>
+                            <div class="input-group">
+                                <span class="currency-symbol">$</span>
+                                <input type="text" id="dailyInsurance" placeholder="500,000">
+                            </div>
+                        </div>
+                        <span class="help-text">
+                            ▸ Esto es DIFERENTE al seguro de vida<br>
+                            ▸ Seguro de vida paga si MUERES<br>
+                            ▸ Esto paga si no puedes trabajar
+                        </span>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <p class="progress-text" id="progressText">Progreso: 0%</p>
+
+                <div class="text-center mt-lg">
+                    <button type="submit" class="btn btn-primary">
+                        <span>Ver Mi Riesgo Exacto</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SCREEN 3: Results -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-header">
+                <span class="emoji-icon">⚠</span>
+                <h2 class="results-title">Tu Riesgo Exacto Calculado</h2>
+                <p class="results-intro" id="resultsIntro"></p>
+            </div>
+
+            <!-- Impact Cards -->
+            <div class="impact-card">
+                <div class="impact-label">SI MAÑANA TE INCAPACITAN 30 DÍAS, PERDERÍAS:</div>
+                <div class="impact-amount" id="oneMonthImpact">$0</div>
+                <div class="impact-description">
+                    Y tu familia necesitaría tener ese dinero disponible HOY para sobrevivir ese mes
+                </div>
+            </div>
+
+            <div class="impact-card">
+                <div class="impact-label">SI QUEDAS INCAPACITADO 3 MESES, PERDERÍAS:</div>
+                <div class="impact-amount" id="threeMonthImpact">$0</div>
+                <div class="impact-description">
+                    Que tu familia tendría que conseguir de algún lado
+                </div>
+            </div>
+
+            <!-- Gap Card -->
+            <div class="gap-card">
+                <h3 class="gap-title">BRECHA REAL PARA 3 MESES (LO QUE TE FALTA):</h3>
+                <div class="gap-amount" id="gapAmount">$0</div>
+                <p style="color: var(--text-muted); margin-bottom: var(--spacing-md);">
+                    Esta es la diferencia entre lo que necesitas para sobrevivir 3 meses de incapacidad y lo que tienes disponible hoy. Tu familia tendría que:
+                </p>
+                <ul class="consequences-list">
+                    <li>✕ Pedir prestado (con intereses)</li>
+                    <li>✕ Sacar de tarjetas de crédito (25% interés)</li>
+                    <li>✕ Vender activos de emergencia (con descuento)</li>
+                    <li>✕ Pedir ayuda a familiares</li>
+                </ul>
+            </div>
+
+            <!-- Protection Status -->
+            <div style="margin: var(--spacing-xl) 0;">
+                <h3 style="text-align: center; font-size: 1.75rem; margin-bottom: var(--spacing-lg); color: var(--accent-blue);">
+                    ► TU NIVEL DE PROTECCIÓN ACTUAL
+                </h3>
+
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <span class="protection-name">FONDO DE EMERGENCIA</span>
+                        <span class="protection-status status-critical" id="fundStatus">●</span>
+                    </div>
+                    <div class="protection-details">
+                        <div>Tienes: <strong id="fundHave">$0</strong></div>
+                        <div>Necesitas para 3 meses: <strong id="fundNeed">$0</strong></div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-fill bar-critical" id="fundBar" style="width: 0%">
+                            <span id="fundPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="status-badge badge-critical" id="fundBadge">
+                        CRÍTICO - Cubres solo 0 meses
+                    </div>
+                </div>
+
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <span class="protection-name">SEGURO DE INCAPACIDAD</span>
+                        <span class="protection-status status-critical" id="insuranceStatus">●</span>
+                    </div>
+                    <div class="protection-details">
+                        <div>Cobertura actual: <strong id="insuranceHave">$0 /mes</strong></div>
+                        <div>Deberías tener: <strong id="insuranceNeed">$0 /mes</strong></div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-fill bar-critical" id="insuranceBar" style="width: 0%">
+                            <span id="insurancePercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="status-badge badge-critical" id="insuranceBadge">
+                        CRÍTICO - Sin protección
+                    </div>
+                </div>
+
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <span class="protection-name">INGRESOS PASIVOS</span>
+                        <span class="protection-status status-critical" id="passiveStatus">●</span>
+                    </div>
+                    <div class="protection-details">
+                        <div>Ingresos que NO dependen de ti: <strong id="passiveHave">$0 /mes</strong></div>
+                        <div>Gastos mensuales: <strong id="passiveNeed">$0</strong></div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-fill bar-critical" id="passiveBar" style="width: 0%">
+                            <span id="passivePercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="status-badge badge-critical" id="passiveBadge">
+                        CRÍTICO - Dependes 100% de tu trabajo
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Assessment -->
+            <div class="global-assessment">
+                <h3 class="assessment-title">Evaluación Global: ● <span id="riskLevel">RIESGO CRÍTICO</span></h3>
+                <p class="assessment-subtitle">Si mañana te enfermas gravemente:</p>
+                <ul class="risk-list">
+                    <li>✕ <span id="risk1">Tu familia NO tiene recursos para 1 mes</span></li>
+                    <li>✕ <span>Tendrían que endeudarse inmediatamente</span></li>
+                    <li>✕ <span id="risk3">Bajar estilo de vida 60-80% en semanas</span></li>
+                    <li>✕ <span>Vender activos con pérdida de valor</span></li>
+                    <li>✕ <span>Estrés financiero en medio de crisis de salud</span></li>
+                </ul>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-section">
+                <h3 class="cta-title">► SIGUIENTE PASO CONCRETO</h3>
+                <p style="margin-bottom: var(--spacing-lg); color: var(--text-muted);">
+                    Agenda una sesión de protección de ingresos (45 minutos)
+                </p>
+                <button class="btn btn-primary" onclick="location.reload()">
+                    <span>Calcular de Nuevo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Currency formatting helper
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(value);
+        }
+
+        function parseCurrency(value) {
+            return parseFloat(value.replace(/[^0-9]/g, '')) || 0;
+        }
+
+        // Format currency inputs on blur
+        function setupCurrencyInput(inputId) {
+            const input = document.getElementById(inputId);
+            input.addEventListener('blur', function() {
+                const value = parseCurrency(this.value);
+                if (value > 0) {
+                    this.value = value.toLocaleString('es-CO');
+                }
+            });
+            input.addEventListener('focus', function() {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+        }
+
+        // Setup all currency inputs
+        setupCurrencyInput('monthlyIncome');
+        setupCurrencyInput('monthlyExpenses');
+        setupCurrencyInput('monthlyDebt');
+        setupCurrencyInput('emergencyFund');
+        setupCurrencyInput('dailyInsurance');
+
+        // Slider updates
+        document.getElementById('personalEffort').addEventListener('input', function() {
+            document.getElementById('personalEffortValue').textContent = this.value + '%';
+        });
+
+        document.getElementById('obligatoryExpenses').addEventListener('input', function() {
+            document.getElementById('obligatoryExpensesValue').textContent = this.value + '%';
+        });
+
+        // Show/hide conditional fields
+        document.querySelectorAll('input[name="hasDebt"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const container = document.getElementById('debtAmountContainer');
+                const input = document.getElementById('monthlyDebt');
+                if (this.value === 'yes') {
+                    container.style.display = 'block';
+                    input.setAttribute('required', 'required');
+                } else {
+                    container.style.display = 'none';
+                    input.removeAttribute('required');
+                    input.value = '';
+                }
+                updateProgress();
+            });
+        });
+
+        document.querySelectorAll('input[name="hasInsurance"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const container = document.getElementById('insuranceAmountContainer');
+                const input = document.getElementById('dailyInsurance');
+                if (this.value === 'yes') {
+                    container.style.display = 'block';
+                    input.setAttribute('required', 'required');
+                } else {
+                    container.style.display = 'none';
+                    input.removeAttribute('required');
+                    input.value = '';
+                }
+                updateProgress();
+            });
+        });
+
+        // Update progress bar
+        function updateProgress() {
+            const form = document.getElementById('riskForm');
+            const requiredFields = form.querySelectorAll('[required]');
+            let completed = 0;
+            
+            requiredFields.forEach(field => {
+                if (field.type === 'radio') {
+                    if (document.querySelector(`input[name="${field.name}"]:checked`)) {
+                        completed++;
+                    }
+                } else if (field.value) {
+                    completed++;
+                }
+            });
+            
+            const percentage = Math.round((completed / requiredFields.length) * 100);
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = `Progreso: ${percentage}%`;
+        }
+
+        // Add change listeners to all form fields
+        document.querySelectorAll('#riskForm input').forEach(input => {
+            input.addEventListener('change', updateProgress);
+            input.addEventListener('input', updateProgress);
+        });
+
+        // Navigation functions
+        function startCalculation() {
+            document.getElementById('welcomeScreen').classList.remove('active');
+            document.getElementById('formScreen').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Form submission and calculation
+        document.getElementById('riskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            console.log('Form submitted');
+            
+            try {
+                calculateResults();
+                document.getElementById('formScreen').classList.remove('active');
+                document.getElementById('resultsScreen').classList.add('active');
+                window.scrollTo(0, 0);
+            } catch (error) {
+                console.error('Error calculating results:', error);
+                alert('Hubo un error al calcular los resultados. Por favor verifica que todos los campos estén llenos correctamente.');
+            }
+        });
+
+        function calculateResults() {
+            // Validate all required fields are filled
+            const form = document.getElementById('riskForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            
+            // Get form values
+            const monthlyIncome = parseCurrency(document.getElementById('monthlyIncome').value);
+            if (!monthlyIncome || monthlyIncome <= 0) {
+                alert('Por favor ingresa tus ingresos mensuales');
+                return;
+            }
+            
+            const incomeLossRadio = document.querySelector('input[name="incomeLoss"]:checked');
+            if (!incomeLossRadio) {
+                alert('Por favor selecciona cuánto pierdes si dejas de trabajar');
+                return;
+            }
+            const incomeLoss = parseFloat(incomeLossRadio.value);
+            const personalEffort = parseFloat(document.getElementById('personalEffort').value);
+            
+            const monthlyExpenses = parseCurrency(document.getElementById('monthlyExpenses').value);
+            if (!monthlyExpenses || monthlyExpenses <= 0) {
+                alert('Por favor ingresa tus gastos mensuales');
+                return;
+            }
+            
+            const obligatoryExpenses = parseFloat(document.getElementById('obligatoryExpenses').value);
+            
+            const hasDebtRadio = document.querySelector('input[name="hasDebt"]:checked');
+            if (!hasDebtRadio) {
+                alert('Por favor indica si tienes deudas');
+                return;
+            }
+            const hasDebt = hasDebtRadio.value;
+            const monthlyDebt = hasDebt === 'yes' ? parseCurrency(document.getElementById('monthlyDebt').value) : 0;
+            
+            const dependents = parseInt(document.getElementById('dependents').value) || 0;
+            
+            const incomeBackupRadio = document.querySelector('input[name="incomeBackup"]:checked');
+            if (!incomeBackupRadio) {
+                alert('Por favor indica quién puede cubrir gastos si no generas ingresos');
+                return;
+            }
+            const incomeBackup = parseFloat(incomeBackupRadio.value);
+            
+            const emergencyFund = parseCurrency(document.getElementById('emergencyFund').value);
+            
+            const hasInsuranceRadio = document.querySelector('input[name="hasInsurance"]:checked');
+            if (!hasInsuranceRadio) {
+                alert('Por favor indica si tienes seguro de incapacidad');
+                return;
+            }
+            const hasInsurance = hasInsuranceRadio.value;
+            const dailyInsurance = hasInsurance === 'yes' ? parseCurrency(document.getElementById('dailyInsurance').value) : 0;
+
+            // Calculate monthly loss
+            const monthlyIncomeLoss = monthlyIncome * (incomeLoss / 100);
+            const totalMonthlyExpenses = (monthlyExpenses * (obligatoryExpenses / 100)) + monthlyDebt;
+            const backupCoverage = totalMonthlyExpenses * (incomeBackup / 100);
+            const monthlyInsurance = dailyInsurance * 30;
+
+            // One month impact
+            const oneMonthLoss = monthlyIncomeLoss + totalMonthlyExpenses - backupCoverage - monthlyInsurance;
+            
+            // Three months impact
+            const threeMonthLoss = oneMonthLoss * 3;
+
+            // Gap calculation (what they're missing for 3 months)
+            const threeMonthNeed = totalMonthlyExpenses * 3;
+            const gap = Math.max(0, threeMonthLoss - emergencyFund);
+            
+            // Calculate protection percentages
+            const fundCoverage = emergencyFund > 0 ? (emergencyFund / threeMonthNeed) * 100 : 0;
+            const insuranceCoverage = monthlyInsurance > 0 ? (monthlyInsurance / totalMonthlyExpenses) * 100 : 0;
+            const passiveIncome = monthlyIncome * ((100 - personalEffort) / 100);
+            const passiveCoverage = passiveIncome > 0 ? (passiveIncome / monthlyExpenses) * 100 : 0;
+
+            // Update results screen
+            document.getElementById('resultsIntro').textContent = 
+                `Aquí está tu exposición REAL${dependents > 0 ? ' (afectando a ' + (dependents + 1) + ' personas)' : ''}:`;
+            
+            document.getElementById('oneMonthImpact').textContent = 
+                formatCurrency(Math.max(0, oneMonthLoss));
+            
+            document.getElementById('threeMonthImpact').textContent = 
+                formatCurrency(Math.max(0, threeMonthLoss));
+            
+            document.getElementById('gapAmount').textContent = formatCurrency(gap);
+
+            // Emergency fund
+            document.getElementById('fundHave').textContent = formatCurrency(emergencyFund);
+            document.getElementById('fundNeed').textContent = formatCurrency(threeMonthNeed);
+            const fundMonths = emergencyFund / totalMonthlyExpenses;
+            document.getElementById('fundBar').style.width = Math.min(100, fundCoverage) + '%';
+            document.getElementById('fundPercent').textContent = Math.round(fundCoverage) + '%';
+            document.getElementById('fundBadge').textContent = 
+                fundCoverage < 20 ? `● CRÍTICO - Cubres solo ${fundMonths.toFixed(1)} meses` :
+                fundCoverage < 50 ? `● PRECAUCIÓN - Cubres ${fundMonths.toFixed(1)} meses` :
+                `● BIEN - Cubres ${fundMonths.toFixed(1)} meses`;
+            const fundStatusEl = document.getElementById('fundStatus');
+            fundStatusEl.textContent = '●';
+            fundStatusEl.className = 'protection-status ' + (
+                fundCoverage < 20 ? 'status-critical' : fundCoverage < 50 ? 'status-warning' : 'status-good'
+            );
+            
+            if (fundCoverage >= 50) {
+                document.getElementById('fundBar').classList.remove('bar-critical');
+                document.getElementById('fundBar').classList.add('bar-good');
+                document.getElementById('fundBadge').classList.remove('badge-critical');
+            }
+
+            // Insurance
+            document.getElementById('insuranceHave').textContent = formatCurrency(monthlyInsurance);
+            document.getElementById('insuranceNeed').textContent = formatCurrency(totalMonthlyExpenses);
+            document.getElementById('insuranceBar').style.width = Math.min(100, insuranceCoverage) + '%';
+            document.getElementById('insurancePercent').textContent = Math.round(insuranceCoverage) + '%';
+            document.getElementById('insuranceBadge').textContent = 
+                insuranceCoverage === 0 ? '● CRÍTICO - Sin protección' :
+                insuranceCoverage < 50 ? `● PRECAUCIÓN - Cubre ${Math.round(insuranceCoverage)}% de gastos` :
+                `● BIEN - Cubre ${Math.round(insuranceCoverage)}% de gastos`;
+            const insuranceStatusEl = document.getElementById('insuranceStatus');
+            insuranceStatusEl.textContent = '●';
+            insuranceStatusEl.className = 'protection-status ' + (
+                insuranceCoverage === 0 ? 'status-critical' : insuranceCoverage < 50 ? 'status-warning' : 'status-good'
+            );
+            
+            if (insuranceCoverage >= 50) {
+                document.getElementById('insuranceBar').classList.remove('bar-critical');
+                document.getElementById('insuranceBar').classList.add('bar-good');
+                document.getElementById('insuranceBadge').classList.remove('badge-critical');
+            }
+
+            // Passive income
+            document.getElementById('passiveHave').textContent = formatCurrency(passiveIncome);
+            document.getElementById('passiveNeed').textContent = formatCurrency(monthlyExpenses);
+            document.getElementById('passiveBar').style.width = Math.min(100, passiveCoverage) + '%';
+            document.getElementById('passivePercent').textContent = Math.round(passiveCoverage) + '%';
+            const dependencyPercent = 100 - passiveCoverage;
+            document.getElementById('passiveBadge').textContent = 
+                passiveCoverage < 20 ? `● CRÍTICO - Dependes ${Math.round(dependencyPercent)}% de tu trabajo` :
+                passiveCoverage < 50 ? `● PRECAUCIÓN - Dependes ${Math.round(dependencyPercent)}% de tu trabajo` :
+                `● BIEN - Dependes ${Math.round(dependencyPercent)}% de tu trabajo`;
+            const passiveStatusEl = document.getElementById('passiveStatus');
+            passiveStatusEl.textContent = '●';
+            passiveStatusEl.className = 'protection-status ' + (
+                passiveCoverage < 20 ? 'status-critical' : passiveCoverage < 50 ? 'status-warning' : 'status-good'
+            );
+            
+            if (passiveCoverage >= 50) {
+                document.getElementById('passiveBar').classList.remove('bar-critical');
+                document.getElementById('passiveBar').classList.add('bar-good');
+                document.getElementById('passiveBadge').classList.remove('badge-critical');
+            }
+
+            // Overall risk assessment
+            const avgProtection = (fundCoverage + insuranceCoverage + passiveCoverage) / 3;
+            const riskLevel = avgProtection < 20 ? 'RIESGO CRÍTICO' :
+                            avgProtection < 40 ? 'RIESGO ALTO' :
+                            avgProtection < 60 ? 'RIESGO MODERADO' :
+                            'PROTECCIÓN ADECUADA';
+            
+            document.getElementById('riskLevel').textContent = riskLevel;
+            document.getElementById('risk1').textContent = 
+                fundMonths < 1 ? 'Tu familia NO tiene recursos para 1 mes' :
+                fundMonths < 3 ? `Tu familia tiene recursos para ${fundMonths.toFixed(1)} meses solamente` :
+                `Tu familia tiene un fondo de emergencia de ${fundMonths.toFixed(1)} meses`;
+            
+            const lifestyleReduction = Math.min(80, Math.round((gap / totalMonthlyExpenses) * 100));
+            document.getElementById('risk3').textContent = 
+                `Bajar estilo de vida ${lifestyleReduction}% en semanas`;
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
